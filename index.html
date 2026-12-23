@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkillQuest — Coming soon / قريباً</title>
+<meta name="description" content="SkillQuest — turn learning any skill into a game. تعلّم أي مهارة على شكل لعبة.">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center;
+    font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", system-ui, sans-serif;
+    background: radial-gradient(circle at 20% 10%, #2b1b58 0%, #120d26 45%, #07060f 100%);
+    color: #f4f1ff; padding: 24px;
+  }
+  .card {
+    width: min(680px, 100%); text-align: center; padding: 48px 32px;
+    border-radius: 24px; background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,255,255,.12);
+    box-shadow: 0 24px 60px rgba(0,0,0,.45);
+    backdrop-filter: blur(6px);
+  }
+  .logo { font-size: clamp(38px, 9vw, 64px); font-weight: 800; letter-spacing: -.02em;
+    background: linear-gradient(100deg, #8b7bff, #56e1c8 55%, #ffd166);
+    -webkit-background-clip: text; background-clip: text; color: transparent; margin: 0 0 8px; }
+  .tag { font-size: 15px; letter-spacing: .18em; text-transform: uppercase; color: #a99ee6; margin: 0 0 28px; }
+  .badge { display: inline-block; padding: 8px 18px; border-radius: 999px; font-weight: 700;
+    background: rgba(139,123,255,.18); border: 1px solid rgba(139,123,255,.45); color: #cfc6ff; margin-bottom: 28px; }
+  p { line-height: 1.7; margin: 0 0 14px; color: #d8d3f2; }
+  .ar { direction: rtl; text-align: center; font-size: 18px; margin-top: 34px;
+    padding-top: 26px; border-top: 1px solid rgba(255,255,255,.1); }
+  .ar p { font-size: 18px; }
+  .ar .badge { background: rgba(86,225,200,.14); border-color: rgba(86,225,200,.45); color: #9df0e1; }
+  .dots { display: flex; gap: 10px; justify-content: center; margin: 26px 0 6px; }
+  .dots span { width: 10px; height: 10px; border-radius: 50%; background: #8b7bff; animation: pulse 1.4s infinite ease-in-out; }
+  .dots span:nth-child(2) { background: #56e1c8; animation-delay: .2s; }
+  .dots span:nth-child(3) { background: #ffd166; animation-delay: .4s; }
+  @keyframes pulse { 0%,100% { opacity: .3; transform: scale(.85); } 50% { opacity: 1; transform: scale(1); } }
+  footer { margin-top: 26px; font-size: 13px; color: #8f88b5; }
+</style>
+</head>
+<body>
+  <main class="card">
+    <h1 class="logo">SkillQuest</h1>
+    <p class="tag">Learn a skill · Level up · Play</p>
+    <div class="badge">Coming soon</div>
+    <p>SkillQuest turns learning any skill into a game: a roadmap of stages, real challenges, XP, levels and achievements.</p>
+    <div class="dots"><span></span><span></span><span></span></div>
+    <section class="ar">
+      <div class="badge">قريباً</div>
+      <p>سكل كويست بيحوّل تعلّم أي مهارة لرحلة على شكل لعبة: خريطة مراحل، تحديات حقيقية، نقاط خبرة، مستويات وإنجازات.</p>
+    </section>
+    <footer>SkillQuest</footer>
+  </main>
+</body>
+</html>
