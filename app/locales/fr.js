@@ -203,7 +203,14 @@ export default {
             bySkill: 'Progression par quête',
             empty: 'Aucune quête.',
         },
+        theme: {
+            light: 'Clair',
+            dark: 'Sombre',
+            system: 'Système',
+        },
         settings: {
+            theme: 'Apparence',
+            themeHint: 'Le mode sombre repose les yeux le soir. Système suit ton téléphone.',
             title: 'Réglages',
             language: 'Langue',
             languageHint: 'Ton choix est enregistré et appliqué aussitôt, et la mise en page s’inverse avec.',

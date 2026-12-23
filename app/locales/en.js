@@ -203,7 +203,14 @@ export default {
             bySkill: 'Progress in each quest',
             empty: 'No quests yet.',
         },
+        theme: {
+            light: 'Light',
+            dark: 'Dark',
+            system: 'System',
+        },
         settings: {
+            theme: 'Appearance',
+            themeHint: 'Dark is easier at night. System follows your phone.',
             title: 'Settings',
             language: 'Language',
             languageHint: 'Your choice is saved and applied at once, and the layout flips with it.',

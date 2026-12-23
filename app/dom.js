@@ -12,7 +12,7 @@ export const ACCENT = {
 
 export function accentStyle(accent) {
     const pair = ACCENT[accent] || ACCENT.blue;
-    return `--sq-accent:${pair[0]};--sq-accent-deep:${pair[1]}`;
+    return `--sq-accent:${pair[0]};--sq-accent-deep:${pair[1]};--sq-accent-soft:${pair[0]}26`;
 }
 
 const PATHS = {

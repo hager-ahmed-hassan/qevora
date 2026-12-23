@@ -47,6 +47,7 @@ export function mountApp(root, options) {
 
     if (!state.lang) state.lang = guessLocale();
     setLocale(state.lang);
+    applyTheme();
     seeded = content();
     sound.setEnabled(state.sound);
 
@@ -215,6 +216,25 @@ export function mountApp(root, options) {
         auth.error = '';
         lastPushed = '';
         render();
+    }
+
+    /* ---------- theme ---------- */
+
+    /**
+     * Light, dark, or whatever the device says. "system" leaves the attribute
+     * off so the prefers-color-scheme rules decide, which also means the theme
+     * follows the phone through the evening without a reload.
+     */
+    function applyTheme() {
+        const choice = state.theme || 'system';
+        const root = document.documentElement;
+        if (choice === 'system') root.removeAttribute('data-theme');
+        else root.setAttribute('data-theme', choice);
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) {
+            const dark = choice === 'dark' || (choice === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+            meta.setAttribute('content', dark ? '#14100e' : '#fbf6f1');
+        }
     }
 
     /* ---------- rendering ---------- */
@@ -670,6 +690,12 @@ export function mountApp(root, options) {
                 break;
             case 'auth-signout':
                 doSignOut();
+                break;
+            case 'set-theme':
+                state.theme = ['light', 'dark', 'system'].includes(element.dataset.theme) ? element.dataset.theme : 'system';
+                applyTheme();
+                persist();
+                render();
                 break;
             case 'auth-google':
                 sync.startGoogle();

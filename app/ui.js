@@ -405,6 +405,28 @@ function accountCard(account) {
     </section>`;
 }
 
+/** Light, dark, or follow the device. */
+function themeCard(state) {
+    const current = state.theme || 'system';
+    const options = [
+        { id: 'light', icon: 'sun', label: t('theme.light') },
+        { id: 'dark', icon: 'moon', label: t('theme.dark') },
+        { id: 'system', icon: 'gear', label: t('theme.system') },
+    ];
+    return `<section class="sq-card">
+        <h2 class="sq-h2">${t('settings.theme')}</h2>
+        <p class="sq-sub">${t('settings.themeHint')}</p>
+        <div class="sq-seg" role="radiogroup" aria-label="${t('settings.theme')}">
+            ${options
+                .map(
+                    (option) =>
+                        `<button class="sq-seg-btn${option.id === current ? ' is-on' : ''}" type="button" role="radio" aria-checked="${option.id === current}" data-act="set-theme" data-theme="${option.id}">${icon(option.icon)}<span>${option.label}</span></button>`
+                )
+                .join('')}
+        </div>
+    </section>`;
+}
+
 function storageCard(storage) {
     const mode = (storage && storage.mode) || 'ready';
     // When the viewer itself has something to say about saving, its words are
@@ -467,6 +489,7 @@ export function renderSettings(state, locales, storage, installInfo, account) {
             <p class="sq-sub">${t('settings.languageHint')}</p>
             <div class="sq-langs">${langs}</div>
         </section>
+        ${themeCard(state)}
         <section class="sq-card">
             <h2 class="sq-h2">${t('settings.sound')}</h2>
             <p class="sq-sub">${t('settings.soundHint')}</p>

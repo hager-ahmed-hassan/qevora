@@ -24,8 +24,9 @@
         try {
             var saved = localStorage.getItem('skillquest.state.v1');
             var lang = '';
+            var parsed = null;
             if (saved) {
-                var parsed = JSON.parse(saved);
+                parsed = JSON.parse(saved);
                 lang = (parsed && parsed.lang) || '';
             }
             if (!lang) {
@@ -39,6 +40,8 @@
                 }
             }
             if (dirs[lang]) code = lang;
+            var theme = parsed && parsed.theme;
+            if (theme === 'light' || theme === 'dark') document.documentElement.setAttribute('data-theme', theme);
         } catch (err) {
             /* first run, or storage blocked: fall back to English */
         }

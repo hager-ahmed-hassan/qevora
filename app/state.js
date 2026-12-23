@@ -13,6 +13,7 @@ export function emptyState() {
         v: VERSION,
         lang: '',
         sound: true,
+        theme: 'system', // light | dark | system
         xp: 0,
         done: {}, // challengeId -> ISO date
         activity: {}, // 'YYYY-MM-DD' -> challenges finished that day
@@ -44,6 +45,7 @@ export function normalize(raw) {
     state.stats = Object.assign({ bosses: 0, dailies: 0, proofs: 0 }, state.stats || {});
     state.flags = Object.assign({ shared: false, imported: 0 }, state.flags || {});
     state.sound = state.sound !== false;
+    state.theme = ['light', 'dark', 'system'].includes(state.theme) ? state.theme : 'system';
     state.lang = typeof state.lang === 'string' ? state.lang : '';
     return state;
 }

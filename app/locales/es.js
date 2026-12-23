@@ -203,7 +203,14 @@ export default {
             bySkill: 'Progreso en cada ruta',
             empty: 'Todavía no hay rutas.',
         },
+        theme: {
+            light: 'Claro',
+            dark: 'Oscuro',
+            system: 'Sistema',
+        },
         settings: {
+            theme: 'Apariencia',
+            themeHint: 'El modo oscuro descansa la vista de noche. Sistema sigue tu teléfono.',
             title: 'Ajustes',
             language: 'Idioma',
             languageHint: 'Tu elección se guarda y se aplica al momento, y el diseño se voltea con ella.',

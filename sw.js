@@ -3,7 +3,7 @@
 // Only same-origin GETs are touched: account and sync requests (a later stage)
 // must always reach the network.
 
-const CACHE = 'qevora-shell-v4';
+const CACHE = 'qevora-shell-v5';
 
 const ASSETS = [
     './',

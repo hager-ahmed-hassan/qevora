@@ -8,25 +8,135 @@ body {
     color: var(--ds-ink, #4d3533);
 }
 
+/* ---------- tokens ----------
+   One set of names, two palettes. Light is warm paper; dark is warm charcoal,
+   never blue-black, so the same warmth carries into the night. Every colour
+   that text sits on is checked for 4.5:1 against its own ink. */
+
+:root {
+    color-scheme: light;
+
+    /* surfaces */
+    --sq-page: #fbf6f1;
+    --sq-card: #fffdfb;
+    --sq-raised: #f6ece3;
+    --sq-sunken: #f3e8de;
+    --sq-hairline: rgba(58, 39, 35, 0.11);
+    --sq-hairline-strong: rgba(58, 39, 35, 0.2);
+
+    /* ink */
+    --sq-ink: #3a2723;
+    --sq-ink-2: rgba(58, 39, 35, 0.74);
+    --sq-ink-3: rgba(58, 39, 35, 0.68);
+
+    /* roles */
+    --sq-accent: #35705f;          /* action */
+    --sq-accent-deep: #2a5b4d;
+    --sq-accent-soft: rgba(53, 112, 95, 0.12);
+    --sq-progress: #3f6d5c;        /* progress */
+    --sq-progress-soft: rgba(63, 109, 92, 0.16);
+    --sq-reward: #7a5d17;          /* gold: achievements, levels */
+    --sq-reward-soft: rgba(216, 183, 106, 0.22);
+    --sq-boss: #b8303a;            /* boss stages */
+    --sq-boss-soft: rgba(184, 48, 58, 0.12);
+    --sq-danger: #a8232d;
+    --sq-danger-fill: #a8232d;
+
+    /* depth */
+    --sq-shadow-sm: 0 1px 2px rgba(58, 39, 35, 0.06), 0 6px 16px -12px rgba(58, 39, 35, 0.35);
+    --sq-shadow: 0 2px 4px rgba(58, 39, 35, 0.05), 0 18px 40px -28px rgba(58, 39, 35, 0.55);
+    --sq-shadow-lg: 0 6px 14px rgba(58, 39, 35, 0.08), 0 34px 70px -40px rgba(58, 39, 35, 0.6);
+
+    /* shape + rhythm */
+    --sq-r-lg: 24px;
+    --sq-r-md: 18px;
+    --sq-r-sm: 12px;
+    --sq-gap: 14px;
+
+    /* type */
+    --sq-font: system-ui, -apple-system, "Segoe UI", "Noto Sans Arabic", "Noto Naskh Arabic", "SF Arabic", "Geeza Pro", Tahoma, Arial, sans-serif;
+    --sq-display: "Noto Kufi Arabic", "SF Arabic", "Segoe UI", system-ui, "Noto Sans Arabic", Tahoma, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --sq-page: #14100e;
+        --sq-card: #1f1916;
+        --sq-raised: #271f1a;
+        --sq-sunken: #191312;
+        --sq-hairline: rgba(244, 236, 229, 0.13);
+        --sq-hairline-strong: rgba(244, 236, 229, 0.24);
+        --sq-ink: #f4ece5;
+        --sq-ink-2: rgba(244, 236, 229, 0.78);
+        --sq-ink-3: rgba(244, 236, 229, 0.64);
+        --sq-accent: #93d3ba;
+        --sq-accent-deep: #b6e6d2;
+        --sq-accent-soft: rgba(147, 211, 186, 0.14);
+        --sq-progress: #9ed7bf;
+        --sq-progress-soft: rgba(158, 215, 191, 0.18);
+        --sq-reward: #e9cb8d;
+        --sq-reward-soft: rgba(233, 203, 141, 0.16);
+        --sq-boss: #ff9096;
+        --sq-boss-soft: rgba(255, 144, 150, 0.16);
+        --sq-danger: #ff9d97;
+        --sq-danger-fill: #7d262c;
+        --sq-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5), 0 8px 18px -14px rgba(0, 0, 0, 0.9);
+        --sq-shadow: 0 2px 6px rgba(0, 0, 0, 0.45), 0 22px 46px -30px rgba(0, 0, 0, 0.95);
+        --sq-shadow-lg: 0 8px 18px rgba(0, 0, 0, 0.5), 0 40px 80px -44px rgba(0, 0, 0, 1);
+    }
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --sq-page: #14100e;
+    --sq-card: #1f1916;
+    --sq-raised: #271f1a;
+    --sq-sunken: #191312;
+    --sq-hairline: rgba(244, 236, 229, 0.13);
+    --sq-hairline-strong: rgba(244, 236, 229, 0.24);
+    --sq-ink: #f4ece5;
+    --sq-ink-2: rgba(244, 236, 229, 0.78);
+    --sq-ink-3: rgba(244, 236, 229, 0.64);
+    --sq-accent: #93d3ba;
+    --sq-accent-deep: #b6e6d2;
+    --sq-accent-soft: rgba(147, 211, 186, 0.14);
+    --sq-progress: #9ed7bf;
+    --sq-progress-soft: rgba(158, 215, 191, 0.18);
+    --sq-reward: #e9cb8d;
+    --sq-reward-soft: rgba(233, 203, 141, 0.16);
+    --sq-boss: #ff9096;
+    --sq-boss-soft: rgba(255, 144, 150, 0.16);
+    --sq-danger: #ff9d97;
+    --sq-danger-fill: #7d262c;
+    --sq-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5), 0 8px 18px -14px rgba(0, 0, 0, 0.9);
+    --sq-shadow: 0 2px 6px rgba(0, 0, 0, 0.45), 0 22px 46px -30px rgba(0, 0, 0, 0.95);
+    --sq-shadow-lg: 0 8px 18px rgba(0, 0, 0, 0.5), 0 40px 80px -44px rgba(0, 0, 0, 1);
+}
+
 .sq-app {
     position: relative;
-    --sq-ink: var(--ds-ink, #4d3533);
-    --sq-ink-2: var(--ds-ink-2, rgba(77, 53, 51, 0.7));
-    --sq-ink-3: var(--ds-ink-3, rgba(77, 53, 51, 0.5));
-    --sq-page: var(--ds-page, #fdfcfb);
-    --sq-raised: var(--ds-raised, #f6f2ef);
-    --sq-hairline: var(--ds-hairline, rgba(77, 53, 51, 0.1));
-    --sq-teal: var(--ds-teal, #73a89a);
-    --sq-red: var(--ds-red, #ed313e);
-    --sq-font: var(--ds-font-text, "KMR Melange Grotesk"), system-ui, -apple-system, "Segoe UI", "Noto Naskh Arabic", "Noto Kufi Arabic", Tahoma, Arial, sans-serif;
-    --sq-display: var(--ds-font-display, "Aime"), Georgia, "Noto Naskh Arabic", "Segoe UI", Tahoma, serif;
+    --sq-font: var(--ds-font-text, system-ui, -apple-system, "Segoe UI", "Noto Sans Arabic", "Noto Naskh Arabic", "SF Arabic", "Geeza Pro", Tahoma, Arial, sans-serif);
+    --sq-display: var(--ds-font-display, "Noto Kufi Arabic", "SF Arabic", "Segoe UI", system-ui, "Noto Sans Arabic", Tahoma, sans-serif);
     font-family: var(--sq-font);
+    font-size: 16px;
+    line-height: 1.6;
     color: var(--sq-ink);
     max-width: 760px;
     margin: 0 auto;
     padding: 16px 18px 56px;
     box-sizing: border-box;
     -webkit-text-size-adjust: 100%;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+/* Arabic sets its own rhythm: a little larger, a little looser, no tracking. */
+[lang="ar"] .sq-app,
+.sq-app[lang="ar"] {
+    font-size: 16.5px;
+    line-height: 1.8;
+    letter-spacing: 0;
 }
 
 .sq-embed .sq-app {
@@ -91,7 +201,7 @@ body {
     padding: 0 8px;
     border-radius: 12px;
     border: 1px solid var(--sq-hairline);
-    background: #fff;
+    background: var(--sq-card);
     color: var(--sq-ink);
     display: inline-flex;
     align-items: center;
@@ -280,7 +390,7 @@ body {
     border-radius: 20px;
     padding: 15px;
     margin-bottom: 12px;
-    background: #fff;
+    background: var(--sq-card);
 }
 
 .sq-daily h3 {
@@ -448,7 +558,7 @@ body {
     padding: 13px;
     border: 1px solid var(--sq-hairline);
     border-radius: 18px;
-    background: #fff;
+    background: var(--sq-card);
     cursor: pointer;
     transition: box-shadow 0.18s ease, border-color 0.18s ease;
 }
@@ -468,7 +578,7 @@ body {
     border-radius: 14px;
     display: grid;
     place-items: center;
-    background: color-mix(in srgb, var(--sq-accent, #5c76ad) 16%, #fff);
+    background: color-mix(in srgb, var(--sq-accent, #5c76ad) 16%, var(--sq-card));
     color: var(--sq-accent-deep, #3b5282);
     font-weight: 700;
     font-size: 13px;
@@ -556,7 +666,7 @@ body {
 }
 
 .sq-btn-ghost {
-    background: #fff;
+    background: var(--sq-card);
     color: var(--sq-ink);
     border-color: var(--sq-hairline);
 }
@@ -568,7 +678,7 @@ body {
 }
 
 .sq-btn-danger {
-    background: #fff;
+    background: var(--sq-card);
     color: #b3242f;
     border-color: rgba(237, 49, 62, 0.35);
 }
@@ -596,8 +706,8 @@ body {
 .sq-skill-hero {
     border-radius: 20px;
     padding: 16px;
-    background: color-mix(in srgb, var(--sq-accent, #5c76ad) 8%, #fff);
-    border: 1px solid color-mix(in srgb, var(--sq-accent, #5c76ad) 24%, #fff);
+    background: color-mix(in srgb, var(--sq-accent, #5c76ad) 8%, var(--sq-card));
+    border: 1px solid color-mix(in srgb, var(--sq-accent, #5c76ad) 24%, var(--sq-card));
     margin-bottom: 16px;
 }
 
@@ -665,7 +775,7 @@ body {
     border: 1px solid var(--sq-hairline);
     border-radius: 18px;
     padding: 14px;
-    background: #fff;
+    background: var(--sq-card);
 }
 
 .sq-stage.is-locked {
@@ -703,8 +813,8 @@ body {
 }
 
 .sq-stage.is-done .sq-stage-num {
-    background: #73a89a;
-    color: #fff;
+    background: var(--sq-progress);
+    color: var(--sq-on-accent);
 }
 
 .sq-stage-titles {
@@ -787,9 +897,9 @@ body {
 }
 
 .sq-chal.is-done .sq-chal-mark {
-    background: #73a89a;
-    border-color: #73a89a;
-    color: #fff;
+    background: var(--sq-progress);
+    border-color: var(--sq-progress);
+    color: var(--sq-on-accent);
 }
 
 .sq-chal.is-boss .sq-chal-mark {
@@ -849,13 +959,13 @@ body {
 }
 
 .sq-kind-quiz {
-    background: rgba(152, 127, 160, 0.16);
-    color: #674f70;
+    background: var(--sq-boss-soft);
+    color: var(--sq-boss);
 }
 
 .sq-boss-tag {
-    background: #c95f5b;
-    color: #fff;
+    background: var(--sq-boss-soft);
+    color: var(--sq-boss);
     padding: 2px 7px;
     border-radius: 99px;
     font-size: 9.5px;
@@ -922,7 +1032,7 @@ body {
     padding: 12px;
     border-radius: 16px;
     border: 1px solid var(--sq-hairline);
-    background: #fff;
+    background: var(--sq-card);
 }
 
 .sq-ach-icon {
@@ -1123,7 +1233,7 @@ body {
     place-items: center;
     font-size: 10px;
     font-weight: 700;
-    background: color-mix(in srgb, var(--sq-accent, #5c76ad) 16%, #fff);
+    background: color-mix(in srgb, var(--sq-accent, #5c76ad) 16%, var(--sq-card));
     color: var(--sq-accent-deep, #3b5282);
     flex: 0 0 auto;
 }
@@ -1147,7 +1257,7 @@ body {
     border-radius: 18px;
     padding: 15px;
     margin-bottom: 12px;
-    background: #fff;
+    background: var(--sq-card);
 }
 
 .sq-card-danger {
@@ -1172,7 +1282,7 @@ body {
     padding: 0 12px;
     border: 1px solid var(--sq-hairline);
     border-radius: 12px;
-    background: #fff;
+    background: var(--sq-card);
     font: inherit;
     cursor: pointer;
     text-align: start;
@@ -1233,7 +1343,7 @@ body {
     width: 18px;
     height: 18px;
     border-radius: 50%;
-    background: #fff;
+    background: var(--sq-card);
     transition: inset-inline-start 0.2s ease;
 }
 
@@ -1453,7 +1563,7 @@ body {
     padding: 10px 12px;
     border-radius: 12px;
     border: 1px solid var(--sq-hairline);
-    background: #fff;
+    background: var(--sq-card);
     color: var(--sq-ink);
     margin-top: 6px;
 }
@@ -1539,7 +1649,7 @@ body {
 }
 
 .sq-draft-chal {
-    background: #fff;
+    background: var(--sq-card);
     border: 1px solid var(--sq-hairline);
     border-radius: 10px;
     padding: 8px;
@@ -1911,5 +2021,557 @@ body {
 
     .sq-fx {
         display: none;
+    }
+}
+
+/* ==========================================================================
+   The refresh
+   Same structure, warmer surface. Cards carry a hairline and a soft shadow
+   instead of a box; actions carry the accent; progress and rewards carry the
+   green and the gold; bosses carry the red. Motion is short and eased, and it
+   stops completely when the device asks for less of it.
+   ========================================================================== */
+
+:root {
+    --sq-on-accent: #ffffff;
+    --sq-on-danger: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --sq-on-accent: #0d2019;
+        --sq-on-danger: #2a0b0d;
+    }
+}
+
+:root[data-theme="dark"] {
+    --sq-on-accent: #0d2019;
+    --sq-on-danger: #2a0b0d;
+}
+
+body {
+    background-color: var(--sq-page);
+    background-image:
+        radial-gradient(110% 70% at 100% -10%, var(--sq-accent-soft), transparent 62%),
+        radial-gradient(90% 55% at 0% -5%, var(--sq-reward-soft), transparent 58%);
+    background-attachment: fixed;
+    color: var(--sq-ink);
+}
+
+.sq-app {
+    padding-bottom: 64px;
+}
+
+.sq-app :focus-visible {
+    outline: 2px solid var(--sq-accent);
+    outline-offset: 2px;
+    border-radius: 8px;
+}
+
+/* ---------- type ---------- */
+
+/* Screen titles use the body face on purpose: a title like "NET. و #C" mixes
+   Arabic and Latin, and the display face draws the Arabic connective in a
+   shape that reads as a Latin letter at this size. The card and the roadmap
+   header must render that string identically. */
+.sq-h1 {
+    letter-spacing: -0.01em;
+    font-family: var(--sq-font);
+}
+
+.sq-skill-hero .sq-h1,
+.sq-skill-title {
+    font-family: var(--sq-font);
+}
+
+.sq-h2 {
+    letter-spacing: 0;
+}
+
+.sq-brand-mark {
+    font-family: var(--sq-display);
+    font-weight: 600;
+}
+
+.sq-sub,
+.sq-hint {
+    line-height: 1.7;
+}
+
+[lang="ar"] .sq-hint,
+[lang="ar"] .sq-sub {
+    line-height: 1.85;
+}
+
+/* ---------- surfaces ---------- */
+
+.sq-card,
+.sq-skill,
+.sq-daily,
+.sq-hero,
+.sq-freeze,
+.sq-stage,
+.sq-ach,
+.sq-prow {
+    background-color: var(--sq-card);
+    border: 1px solid var(--sq-hairline);
+    border-radius: var(--sq-r-lg);
+    box-shadow: var(--sq-shadow-sm);
+}
+
+.sq-card {
+    padding: 18px;
+}
+
+.sq-card-storage,
+.sq-notice {
+    background-color: var(--sq-raised);
+}
+
+.sq-hero {
+    background-image: linear-gradient(155deg, var(--sq-card) 30%, var(--sq-raised));
+    padding: 18px 18px 16px;
+    box-shadow: var(--sq-shadow);
+}
+
+.sq-level-badge {
+    background-image: linear-gradient(155deg, var(--sq-ink), var(--sq-accent-deep));
+    color: var(--sq-page);
+    box-shadow: 0 0 0 4px var(--sq-accent-soft), var(--sq-shadow-sm);
+    font-variant-numeric: tabular-nums;
+}
+
+.sq-streak {
+    color: var(--sq-reward);
+}
+
+.sq-streak b {
+    color: var(--sq-ink);
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------- progress and reward ---------- */
+
+.sq-bar {
+    height: 11px;
+    background-color: var(--sq-sunken);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.sq-bar i {
+    background-image: linear-gradient(90deg, var(--sq-progress), var(--sq-accent));
+    animation: sq-bar-fill 0.85s cubic-bezier(0.22, 0.75, 0.28, 1) both;
+    box-shadow: 0 0 12px -4px var(--sq-progress);
+}
+
+[dir="rtl"] .sq-bar i {
+    background-image: linear-gradient(270deg, var(--sq-progress), var(--sq-accent));
+}
+
+.sq-bar-sm {
+    height: 7px;
+}
+
+@keyframes sq-bar-fill {
+    from {
+        width: 0;
+    }
+}
+
+.sq-ring-track {
+    stroke: var(--sq-sunken);
+}
+
+.sq-ring-fill {
+    stroke: var(--sq-accent);
+    animation: sq-ring-in 0.9s cubic-bezier(0.22, 0.75, 0.28, 1) both;
+}
+
+@keyframes sq-ring-in {
+    from {
+        stroke-dasharray: 0 999;
+    }
+}
+
+.sq-xp-pill,
+.sq-pill {
+    border-radius: 999px;
+}
+
+.sq-pill-daily {
+    background-color: var(--sq-reward-soft);
+    color: var(--sq-reward);
+}
+
+/* ---------- buttons ---------- */
+
+.sq-btn {
+    background-image: linear-gradient(180deg, var(--sq-accent), var(--sq-accent-deep));
+    color: var(--sq-on-accent);
+    border: 0;
+    border-radius: 14px;
+    padding: 12px 18px;
+    font-weight: 600;
+    box-shadow: var(--sq-shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    transition: transform 0.14s cubic-bezier(0.2, 0.7, 0.3, 1), box-shadow 0.2s ease, filter 0.16s ease;
+}
+
+.sq-btn:active {
+    transform: scale(0.972);
+    box-shadow: var(--sq-shadow-sm);
+}
+
+.sq-btn-ghost {
+    background-image: none;
+    background-color: var(--sq-card);
+    color: var(--sq-ink);
+    border: 1px solid var(--sq-hairline-strong);
+    box-shadow: none;
+}
+
+.sq-btn-quiet {
+    background-image: none;
+    background-color: transparent;
+    color: var(--sq-ink-2);
+    box-shadow: none;
+}
+
+.sq-btn-danger {
+    background-image: linear-gradient(180deg, var(--sq-danger-fill), var(--sq-danger-fill));
+    color: #fff;
+}
+
+.sq-icon-btn {
+    background-color: var(--sq-card);
+    border: 1px solid var(--sq-hairline);
+    box-shadow: var(--sq-shadow-sm);
+    transition: transform 0.14s ease, background-color 0.16s ease;
+}
+
+.sq-icon-btn:active {
+    transform: scale(0.95);
+}
+
+.sq-link {
+    color: var(--sq-accent);
+}
+
+/* ---------- tabs ---------- */
+
+.sq-tabs {
+    border-bottom: 1px solid var(--sq-hairline);
+    gap: 4px;
+    padding-bottom: 6px;
+}
+
+.sq-tab {
+    border-radius: 999px;
+    transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.sq-tab.is-on {
+    background-color: var(--sq-accent-soft);
+    color: var(--sq-accent);
+}
+
+/* ---------- segmented control ---------- */
+
+.sq-seg {
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    margin-top: 12px;
+    border-radius: 14px;
+    background-color: var(--sq-sunken);
+    border: 1px solid var(--sq-hairline);
+}
+
+.sq-seg-btn {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 8px;
+    border: 0;
+    border-radius: 11px;
+    background: transparent;
+    color: var(--sq-ink-2);
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.sq-seg-btn.is-on {
+    background-color: var(--sq-card);
+    color: var(--sq-ink);
+    font-weight: 600;
+    box-shadow: var(--sq-shadow-sm);
+}
+
+.sq-seg-btn:active {
+    transform: scale(0.98);
+}
+
+/* ---------- skills ---------- */
+
+.sq-skill {
+    background-image: linear-gradient(155deg, var(--sq-accent-soft), transparent 62%);
+    transition: transform 0.18s cubic-bezier(0.2, 0.7, 0.3, 1), box-shadow 0.22s ease, border-color 0.2s ease;
+}
+
+.sq-skill:active {
+    transform: scale(0.985);
+    box-shadow: var(--sq-shadow);
+}
+
+.sq-skill-glyph,
+.sq-prow-glyph {
+    background-image: linear-gradient(160deg, var(--sq-accent), var(--sq-accent-deep));
+    color: var(--sq-on-accent);
+    box-shadow: var(--sq-shadow-sm);
+}
+
+.sq-skill-title,
+.sq-prow-title {
+    font-weight: 600;
+}
+
+/* ---------- daily ---------- */
+
+.sq-daily {
+    background-image: linear-gradient(150deg, var(--sq-reward-soft), transparent 58%);
+    box-shadow: var(--sq-shadow);
+}
+
+.sq-daily.is-done {
+    background-image: linear-gradient(150deg, var(--sq-progress-soft), transparent 58%);
+}
+
+/* ---------- stages ---------- */
+
+.sq-stage {
+    transition: box-shadow 0.24s ease, border-color 0.24s ease, transform 0.24s ease;
+}
+
+.sq-stage-head {
+    border-radius: var(--sq-r-md);
+}
+
+.sq-stage.is-open {
+    border-color: var(--sq-accent-soft);
+    box-shadow: var(--sq-shadow-sm), 0 0 0 1px var(--sq-accent-soft);
+    animation: sq-stage-in 0.45s cubic-bezier(0.22, 0.75, 0.28, 1) both;
+}
+
+.sq-stage-num {
+    background-image: linear-gradient(160deg, var(--sq-accent), var(--sq-accent-deep));
+    color: var(--sq-on-accent);
+}
+
+@keyframes sq-stage-in {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+}
+
+.sq-chal {
+    border-radius: var(--sq-r-md);
+    transition: background-color 0.16s ease, transform 0.16s ease;
+}
+
+.sq-chal:active {
+    transform: scale(0.99);
+}
+
+.sq-boss-tag,
+.sq-kind-quiz {
+    background-color: var(--sq-boss-soft);
+    color: var(--sq-boss);
+}
+
+/* ---------- achievements ---------- */
+
+.sq-ach-icon {
+    background-image: linear-gradient(160deg, var(--sq-reward-soft), transparent);
+}
+
+.sq-ach.is-on .sq-ach-icon {
+    color: var(--sq-reward);
+}
+
+/* ---------- sheets and dialogs ---------- */
+
+.sq-overlay-backdrop {
+    backdrop-filter: blur(3px);
+}
+
+.sq-overlay-panel,
+.sq-sheet {
+    border-radius: var(--sq-r-lg);
+    box-shadow: var(--sq-shadow-lg);
+    border: 1px solid var(--sq-hairline);
+}
+
+.sq-toast {
+    border-radius: 999px;
+    box-shadow: var(--sq-shadow);
+    backdrop-filter: blur(6px);
+}
+
+/* ---------- motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    .sq-app *,
+    .sq-app *::before,
+    .sq-app *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ---------- second pass: the parts that still read flat ---------- */
+
+/* Tabs as a contained pill row: calmer than an underline, clearer on a phone. */
+.sq-tabs {
+    background-color: var(--sq-sunken);
+    border: 1px solid var(--sq-hairline);
+    border-bottom: 1px solid var(--sq-hairline);
+    border-radius: 18px;
+    padding: 5px;
+    gap: 4px;
+    margin-bottom: 20px;
+}
+
+.sq-tab {
+    border-bottom: 0;
+    border-radius: 13px;
+    min-height: 50px;
+    color: var(--sq-ink-3);
+}
+
+.sq-tab.is-on {
+    background-color: var(--sq-card);
+    border-bottom-color: transparent;
+    color: var(--sq-accent);
+    box-shadow: var(--sq-shadow-sm);
+}
+
+.sq-tab.is-on .sq-i {
+    color: var(--sq-accent);
+}
+
+/* Hero: the level disc stops competing with the bar. */
+.sq-hero-row {
+    gap: 16px;
+}
+
+.sq-level-badge {
+    width: 48px;
+    height: 48px;
+    font-size: 19px;
+    box-shadow: 0 0 0 5px var(--sq-accent-soft), var(--sq-shadow-sm);
+}
+
+.sq-hero-line {
+    margin-bottom: 9px;
+    font-size: 13px;
+}
+
+.sq-hero-xp {
+    font-size: 11.5px;
+    font-variant-numeric: tabular-nums;
+}
+
+.sq-hero .sq-bar {
+    height: 12px;
+}
+
+.sq-streak {
+    background-color: var(--sq-reward-soft);
+    border-radius: 16px;
+    padding: 9px 10px 8px;
+    min-width: 58px;
+    color: var(--sq-reward);
+}
+
+.sq-streak.is-off {
+    background-color: var(--sq-sunken);
+}
+
+/* The freeze strip is information, not a card: keep it quiet but present. */
+.sq-freeze {
+    background-color: var(--sq-raised);
+    border-style: dashed;
+}
+
+.sq-freeze .sq-i {
+    color: var(--sq-reward);
+}
+
+/* Section titles: a short accent rule above the title, so the eye finds them
+   while scrolling without adding another box. */
+.sq-section-head {
+    position: relative;
+    padding-top: 10px;
+}
+
+.sq-section-head::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    width: 28px;
+    height: 3px;
+    border-radius: 99px;
+    background-image: linear-gradient(90deg, var(--sq-accent), var(--sq-reward));
+}
+
+/* A touch more air between the list items that carry real content. */
+.sq-skill {
+    padding: 16px;
+}
+
+.sq-skill-glyph {
+    border-radius: 16px;
+}
+
+.sq-stage {
+    padding: 14px 14px 6px;
+}
+
+.sq-stage-head {
+    padding-bottom: 4px;
+}
+
+.sq-chal {
+    padding-block: 12px;
+}
+
+.sq-chal + .sq-chal {
+    border-top: 1px solid var(--sq-hairline);
+    border-radius: 0;
+}
+
+/* The roadmap hero card follows the skill's own tint. */
+.sq-skill-hero {
+    background-image: linear-gradient(160deg, var(--sq-accent-soft), transparent 70%);
+    border: 1px solid var(--sq-hairline);
+    border-radius: var(--sq-r-lg);
+    box-shadow: var(--sq-shadow-sm);
+}
+
+/* Cards breathe on the wider screens too. */
+@media (min-width: 560px) {
+    .sq-card,
+    .sq-skill,
+    .sq-daily,
+    .sq-hero,
+    .sq-stage {
+        border-radius: 26px;
     }
 }
