@@ -1,57 +1,109 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SkillQuest — Coming soon / قريباً</title>
-<meta name="description" content="SkillQuest — turn learning any skill into a game. تعلّم أي مهارة على شكل لعبة.">
-<style>
-  :root { color-scheme: dark; }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; min-height: 100vh; display: grid; place-items: center;
-    font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", system-ui, sans-serif;
-    background: radial-gradient(circle at 20% 10%, #2b1b58 0%, #120d26 45%, #07060f 100%);
-    color: #f4f1ff; padding: 24px;
-  }
-  .card {
-    width: min(680px, 100%); text-align: center; padding: 48px 32px;
-    border-radius: 24px; background: rgba(255,255,255,.05);
-    border: 1px solid rgba(255,255,255,.12);
-    box-shadow: 0 24px 60px rgba(0,0,0,.45);
-    backdrop-filter: blur(6px);
-  }
-  .logo { font-size: clamp(38px, 9vw, 64px); font-weight: 800; letter-spacing: -.02em;
-    background: linear-gradient(100deg, #8b7bff, #56e1c8 55%, #ffd166);
-    -webkit-background-clip: text; background-clip: text; color: transparent; margin: 0 0 8px; }
-  .tag { font-size: 15px; letter-spacing: .18em; text-transform: uppercase; color: #a99ee6; margin: 0 0 28px; }
-  .badge { display: inline-block; padding: 8px 18px; border-radius: 999px; font-weight: 700;
-    background: rgba(139,123,255,.18); border: 1px solid rgba(139,123,255,.45); color: #cfc6ff; margin-bottom: 28px; }
-  p { line-height: 1.7; margin: 0 0 14px; color: #d8d3f2; }
-  .ar { direction: rtl; text-align: center; font-size: 18px; margin-top: 34px;
-    padding-top: 26px; border-top: 1px solid rgba(255,255,255,.1); }
-  .ar p { font-size: 18px; }
-  .ar .badge { background: rgba(86,225,200,.14); border-color: rgba(86,225,200,.45); color: #9df0e1; }
-  .dots { display: flex; gap: 10px; justify-content: center; margin: 26px 0 6px; }
-  .dots span { width: 10px; height: 10px; border-radius: 50%; background: #8b7bff; animation: pulse 1.4s infinite ease-in-out; }
-  .dots span:nth-child(2) { background: #56e1c8; animation-delay: .2s; }
-  .dots span:nth-child(3) { background: #ffd166; animation-delay: .4s; }
-  @keyframes pulse { 0%,100% { opacity: .3; transform: scale(.85); } 50% { opacity: 1; transform: scale(1); } }
-  footer { margin-top: 26px; font-size: 13px; color: #8f88b5; }
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#fdfcfb">
+<meta name="description" content="تعلّم أي مهارة على شكل لعبة: رحلات، تحديات، وستريك، ومكافآت مع كل خطوة.">
+<title>SkillQuest</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="./icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="SkillQuest">
+<script>
+    // Applied before first paint: read the saved language (or the browser's)
+    // and set lang + dir on <html>, so the page never flashes the wrong way.
+    (function () {
+        var dirs = { ar: 'rtl', en: 'ltr', fr: 'ltr', es: 'ltr' };
+        var code = 'en';
+        try {
+            var saved = localStorage.getItem('skillquest.state.v1');
+            var lang = '';
+            if (saved) {
+                var parsed = JSON.parse(saved);
+                lang = (parsed && parsed.lang) || '';
+            }
+            if (!lang) {
+                var tags = navigator.languages || [navigator.language || 'en'];
+                for (var i = 0; i < tags.length; i += 1) {
+                    var base = String(tags[i] || '').toLowerCase().split('-')[0];
+                    if (dirs[base]) {
+                        lang = base;
+                        break;
+                    }
+                }
+            }
+            if (dirs[lang]) code = lang;
+        } catch (err) {
+            /* first run, or storage blocked: fall back to English */
+        }
+        document.documentElement.lang = code;
+        document.documentElement.dir = dirs[code];
+    })();
+</script>
+<link rel="stylesheet" href="./app/styles.css">
 </head>
 <body>
-  <main class="card">
-    <h1 class="logo">SkillQuest</h1>
-    <p class="tag">Learn a skill · Level up · Play</p>
-    <div class="badge">Coming soon</div>
-    <p>SkillQuest turns learning any skill into a game: a roadmap of stages, real challenges, XP, levels and achievements.</p>
-    <div class="dots"><span></span><span></span><span></span></div>
-    <section class="ar">
-      <div class="badge">قريباً</div>
-      <p>سكل كويست بيحوّل تعلّم أي مهارة لرحلة على شكل لعبة: خريطة مراحل، تحديات حقيقية، نقاط خبرة، مستويات وإنجازات.</p>
-    </section>
-    <footer>SkillQuest</footer>
-  </main>
+<div id="sq-root"></div>
+<script type="module">
+    import { mountApp } from './app/app.js';
+
+    var KEY = 'skillquest.state.v1';
+    var mode = 'ready';
+
+    // Can this browser keep anything? Asked once, so the settings screen can
+    // say plainly whether progress survives a reload.
+    function probe() {
+        try {
+            localStorage.setItem('skillquest.probe', '1');
+            localStorage.removeItem('skillquest.probe');
+            mode = 'ready';
+        } catch (err) {
+            mode = 'blocked';
+        }
+    }
+
+    function load() {
+        try {
+            return JSON.parse(localStorage.getItem(KEY) || 'null');
+        } catch (err) {
+            return null;
+        }
+    }
+
+    function save(state) {
+        try {
+            localStorage.setItem(KEY, JSON.stringify(state));
+            return true;
+        } catch (err) {
+            mode = 'blocked';
+            return false;
+        }
+    }
+
+    probe();
+    mountApp(document.getElementById('sq-root'), {
+        load: load,
+        save: save,
+        storage: function () {
+            return { mode: mode, message: '' };
+        },
+    });
+
+    // The offline shell needs a secure origin: https, or localhost while testing.
+    var secure = location.protocol === 'https:' || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+    if ('serviceWorker' in navigator && secure) {
+        window.addEventListener('load', function () {
+            navigator.serviceWorker.register('./sw.js').catch(function () {
+                /* an older browser, or an embedder that blocks workers */
+            });
+        });
+    }
+</script>
 </body>
 </html>
