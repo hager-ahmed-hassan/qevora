@@ -3,7 +3,7 @@
 // Only same-origin GETs are touched: account and sync requests (a later stage)
 // must always reach the network.
 
-const CACHE = 'skillquest-shell-v1';
+const CACHE = 'skillquest-shell-v2';
 
 const ASSETS = [
     './',

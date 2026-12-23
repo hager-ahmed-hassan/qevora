@@ -361,6 +361,50 @@ export function renderProfile(state, seeded, streak) {
 
 /* ---------- settings ---------- */
 
+/**
+ * The account card: sign in, create an account, or show who is signed in and
+ * whether the last save reached the server. Hidden when the build has no
+ * backend, or when this frame cannot store a session at all.
+ */
+function accountCard(account) {
+    if (!account || !account.available) return '';
+    if (account.user) {
+        const status =
+            account.status === 'saving'
+                ? t('auth.busy')
+                : account.status === 'error'
+                  ? t('auth.errorSaving')
+                  : account.status === 'offline'
+                    ? t('auth.offline')
+                    : t('auth.saved');
+        return `<section class="sq-card sq-card-account">
+            <h2 class="sq-h2">${t('auth.title')}</h2>
+            <p class="sq-sub">${t('auth.signedInAs')} <strong dir="ltr">${esc(account.user.email)}</strong></p>
+            <p class="sq-hint">${esc(status)}</p>
+            <button class="sq-btn sq-btn-ghost" type="button" data-act="auth-signout">${icon('arrow')}${t('auth.signout')}</button>
+        </section>`;
+    }
+    const mode = account.mode === 'signup' ? 'signup' : 'signin';
+    const error = account.error ? `<p class="sq-error">${esc(t(`auth.err.${account.error}`))}</p>` : '';
+    const busy = Boolean(account.busy);
+    const action = mode === 'signup' ? 'auth-signup' : 'auth-signin';
+    const label = busy ? t('auth.busy') : mode === 'signup' ? t('auth.signup') : t('auth.signin');
+    return `<section class="sq-card sq-card-account">
+        <h2 class="sq-h2">${t('auth.title')}</h2>
+        <p class="sq-sub">${t('auth.sub')}</p>
+        ${account.google ? `<button class="sq-btn" type="button" data-act="auth-google">${t('auth.google')}</button>
+        <p class="sq-hint">${t('auth.or')}</p>` : ''}
+        <label class="sq-proof-label" for="sq-auth-email">${t('auth.email')}</label>
+        <input class="sq-input" id="sq-auth-email" type="email" inputmode="email" autocomplete="email" spellcheck="false" dir="ltr" data-auth="email" value="${esc(account.email || '')}">
+        <label class="sq-proof-label" for="sq-auth-password">${t('auth.password')}</label>
+        <input class="sq-input" id="sq-auth-password" type="password" autocomplete="${mode === 'signup' ? 'new-password' : 'current-password'}" dir="ltr" data-auth="password" value="${esc(account.password || '')}">
+        <p class="sq-hint">${t('auth.mergeNote')}</p>
+        ${error}
+        <button class="sq-btn" type="button" data-act="${action}"${busy ? ' disabled' : ''}>${icon('lock')}${esc(label)}</button>
+        <button class="sq-btn sq-btn-ghost" type="button" data-act="auth-mode">${mode === 'signup' ? t('auth.switchToSignin') : t('auth.switchToSignup')}</button>
+    </section>`;
+}
+
 function storageCard(storage) {
     const mode = (storage && storage.mode) || 'ready';
     // When the viewer itself has something to say about saving, its words are
@@ -399,7 +443,7 @@ function installCard(info) {
     </section>`;
 }
 
-export function renderSettings(state, locales, storage, installInfo) {
+export function renderSettings(state, locales, storage, installInfo, account) {
     const langs = locales
         .map(
             (loc) =>
@@ -417,6 +461,7 @@ export function renderSettings(state, locales, storage, installInfo) {
             <h1 class="sq-h1">${t('settings.title')}</h1>
         </div>
         ${installCard(installInfo)}
+        ${accountCard(account)}
         <section class="sq-card">
             <h2 class="sq-h2">${t('settings.language')}</h2>
             <p class="sq-sub">${t('settings.languageHint')}</p>

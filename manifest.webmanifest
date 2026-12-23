@@ -1,17 +1,23 @@
 {
     "name": "SkillQuest",
     "short_name": "SkillQuest",
-    "description": "تعلّم أي مهارة على شكل لعبة: رحلات، تحديات، وستريك، ومكافآت مع كل خطوة.",
+    "description": "Learn any skill as a game",
     "lang": "ar",
     "dir": "rtl",
     "start_url": "./",
     "scope": "./",
     "display": "standalone",
-    "display_override": ["standalone", "minimal-ui"],
+    "display_override": [
+        "standalone",
+        "minimal-ui"
+    ],
     "orientation": "portrait",
     "background_color": "#fdfcfb",
     "theme_color": "#fdfcfb",
-    "categories": ["education", "productivity"],
+    "categories": [
+        "education",
+        "productivity"
+    ],
     "prefer_related_applications": false,
     "icons": [
         {

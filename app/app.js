@@ -8,6 +8,7 @@ import * as sound from './sound.js';
 import * as rewards from './rewards.js';
 import * as install from './install.js';
 import { downloadText, readFile, slug } from './io.js';
+import * as sync from './sync.js';
 
 function achIcon(id) {
     const found = S.ACHIEVEMENTS.find((entry) => entry.id === id);
@@ -27,6 +28,22 @@ export function mountApp(root, options) {
     let draft = null;
     let pendingConfirm = null;
     let toastTimer = null;
+
+    // The optional account. Anonymous play never touches any of this: with no
+    // one signed in, the app is exactly the app it was before.
+    const auth = {
+        available: false,
+        user: sync.user(),
+        mode: 'signin',
+        busy: false,
+        error: '',
+        email: '',
+        password: '',
+        status: '',
+        google: sync.googleEnabled(),
+    };
+    let pushTimer = null;
+    let lastPushed = '';
 
     if (!state.lang) state.lang = guessLocale();
     setLocale(state.lang);
@@ -81,6 +98,123 @@ export function mountApp(root, options) {
         } catch (err) {
             /* storage may be unavailable in a sandboxed viewer */
         }
+        queuePush();
+    }
+
+    /* ---------- the account ---------- */
+
+    // A frame that cannot store anything cannot hold a session either, so the
+    // card is only offered where saving works at all.
+    auth.available = Boolean(sync.configured()) && storageInfo().mode !== 'blocked';
+
+    /** Send the progress to the account, a moment after the last change. */
+    function queuePush() {
+        if (!auth.user) return;
+        if (pushTimer) clearTimeout(pushTimer);
+        auth.status = 'saving';
+        pushTimer = setTimeout(() => {
+            pushTimer = null;
+            flushPush();
+        }, 1200);
+    }
+
+    async function flushPush() {
+        if (!auth.user) return;
+        // Snapshot before the request: anything changed while the request is in
+        // flight must still look unsent once it lands.
+        const snapshot = JSON.stringify(state);
+        if (snapshot === lastPushed) {
+            auth.status = 'saved';
+            return;
+        }
+        try {
+            await sync.push(JSON.parse(snapshot));
+            lastPushed = snapshot;
+            auth.status = 'saved';
+            if (JSON.stringify(state) !== snapshot) queuePush();
+        } catch (err) {
+            auth.status = err && err.code === 'offline' ? 'offline' : err && err.code === 'signed-out' ? 'signed-out' : 'error';
+            if (auth.status === 'signed-out') auth.user = null;
+        }
+        if (view.name === 'settings') render();
+    }
+
+    /**
+     * Pull what the account holds, join it with this device's progress so
+     * nothing is lost either way, then push the joined copy.
+     */
+    async function syncNow() {
+        if (!auth.user) return;
+        auth.status = 'saving';
+        try {
+            const remote = await sync.pull();
+            if (remote) {
+                const merged = S.normalize(sync.merge(state, S.normalize(remote)));
+                if (JSON.stringify(merged) !== JSON.stringify(state)) {
+                    state = merged;
+                    sound.setEnabled(state.sound);
+                    if (state.lang) {
+                        setLocale(state.lang);
+                        seeded = content();
+                    }
+                    try {
+                        if (io.save) io.save(state);
+                    } catch (err) {
+                        /* the viewer may still refuse */
+                    }
+                }
+            }
+            const sent = JSON.stringify(state);
+            await sync.push(JSON.parse(sent));
+            lastPushed = sent;
+            auth.status = 'saved';
+            if (JSON.stringify(state) !== sent) queuePush();
+        } catch (err) {
+            auth.status = err && err.code === 'offline' ? 'offline' : err && err.code === 'signed-out' ? 'signed-out' : 'error';
+            if (auth.status === 'signed-out') auth.user = null;
+        }
+        render();
+    }
+
+    async function doAuth(create) {
+        const email = String(auth.email || '').trim();
+        const password = String(auth.password || '');
+        if (!email || !password) {
+            auth.error = 'empty';
+            render();
+            return;
+        }
+        auth.busy = true;
+        auth.error = '';
+        render();
+        try {
+            if (create) {
+                const signedIn = await sync.signUp(email, password);
+                if (!signedIn) throw new sync.SyncError('confirm');
+            } else {
+                await sync.signIn(email, password);
+            }
+            auth.user = sync.user();
+            auth.password = '';
+        } catch (err) {
+            auth.error = (err && err.code) || 'unknown';
+            auth.busy = false;
+            render();
+            return;
+        }
+        await syncNow();
+        auth.busy = false;
+        render();
+    }
+
+    async function doSignOut() {
+        await sync.signOut();
+        auth.user = null;
+        auth.status = '';
+        auth.password = '';
+        auth.error = '';
+        lastPushed = '';
+        render();
     }
 
     /* ---------- rendering ---------- */
@@ -102,7 +236,7 @@ export function mountApp(root, options) {
         if (view.name === 'roadmap') body = renderRoadmap(state, seeded, view.skillId);
         else if (view.name === 'achievements') body = renderAchievements(state);
         else if (view.name === 'profile') body = renderProfile(state, seeded, streak);
-        else if (view.name === 'settings') body = renderSettings(state, localeList(), storageInfo(), { mode: install.installMode() });
+        else if (view.name === 'settings') body = renderSettings(state, localeList(), storageInfo(), { mode: install.installMode() }, auth);
         else body = renderHome(state, seeded, streak, daily, storageInfo());
         const tabs = ['home', 'achievements', 'profile'].includes(view.name) ? renderTabs(view) : '';
         shell.innerHTML = `${renderHeader(state)}${tabs}<main class="sq-main">${body}</main>`;
@@ -528,6 +662,23 @@ export function mountApp(root, options) {
             case 'lang':
                 openDialog(D.langSheet(state, localeList()), element);
                 break;
+            case 'auth-signin':
+                doAuth(false);
+                break;
+            case 'auth-signup':
+                doAuth(true);
+                break;
+            case 'auth-signout':
+                doSignOut();
+                break;
+            case 'auth-google':
+                sync.startGoogle();
+                break;
+            case 'auth-mode':
+                auth.mode = auth.mode === 'signup' ? 'signin' : 'signup';
+                auth.error = '';
+                render();
+                break;
             case 'toggle-sound':
                 state.sound = !state.sound;
                 sound.setEnabled(state.sound);
@@ -558,6 +709,12 @@ export function mountApp(root, options) {
     });
 
     app.addEventListener('input', (event) => {
+        const authField = event.target.closest('[data-auth]');
+        if (authField) {
+            if (authField.dataset.auth === 'email') auth.email = authField.value;
+            else if (authField.dataset.auth === 'password') auth.password = authField.value;
+            return;
+        }
         const field = event.target.closest('[data-draft]');
         if (!field || !draft) return;
         const kind = field.dataset.draft;
@@ -596,6 +753,23 @@ export function mountApp(root, options) {
     });
 
     render();
+
+    // Signed in already? Join the account's copy with this device's copy.
+    if (auth.user) {
+        syncNow();
+    } else if (auth.google) {
+        // Back from Google: the tokens are in the address bar.
+        sync.finishGoogle()
+            .then((signedIn) => {
+                if (!signedIn) return;
+                auth.user = signedIn;
+                syncNow();
+            })
+            .catch((err) => {
+                auth.error = (err && err.code) || 'unknown';
+                render();
+            });
+    }
 
     return {
         destroy() {

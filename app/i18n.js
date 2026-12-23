@@ -7,8 +7,27 @@ import ar from './locales/ar.js';
 import en from './locales/en.js';
 import fr from './locales/fr.js';
 import es from './locales/es.js';
+import { PRODUCT } from './config.js';
 
 export const LOCALES = { ar, en, fr, es };
+
+// The product's name and its tagline come from config.js, never from a locale
+// file, so renaming the product is one edit there. Each language keeps its own
+// tagline, and every place that shows the name reads it from here.
+function brandLocales() {
+    Object.keys(LOCALES).forEach((code) => {
+        const strings = LOCALES[code] && LOCALES[code].strings;
+        if (!strings) return;
+        strings.app = {
+            name: PRODUCT.name,
+            tagline: PRODUCT.taglines[code] || PRODUCT.taglines.en,
+        };
+        if (strings.share && typeof strings.share.footer === 'string') {
+            strings.share.footer = strings.share.footer.replace(/\{name\}/g, PRODUCT.name);
+        }
+    });
+}
+brandLocales();
 export const FALLBACK = 'en';
 export const LANG_KEY = 'skillquest.lang.v1';
 

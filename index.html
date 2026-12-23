@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#fdfcfb">
-<meta name="description" content="تعلّم أي مهارة على شكل لعبة: رحلات، تحديات، وستريك، ومكافآت مع كل خطوة.">
+<meta name="description" content="Learn any skill as a game">
 <title>SkillQuest</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icons/favicon-32.png" sizes="32x32" type="image/png">
@@ -52,6 +52,13 @@
 <div id="sq-root"></div>
 <script type="module">
     import { mountApp } from './app/app.js';
+    import { PRODUCT } from './app/config.js';
+
+    // The name lives in app/config.js: the static tags above are the pre-JS
+    // fallback that tools/make-manifest.mjs keeps in sync.
+    document.title = PRODUCT.name;
+    var appleTitle = document.querySelector('meta[name="apple-mobile-web-app-title"]');
+    if (appleTitle) appleTitle.setAttribute('content', PRODUCT.name);
 
     var KEY = 'skillquest.state.v1';
     var mode = 'ready';
