@@ -5,9 +5,9 @@
 // the share card, the install prompt and the About text read from here.
 
 export const PRODUCT = {
-    name: 'SkillQuest',
+    name: 'Qevora',
     taglines: {
-        ar: 'تعلّم أي مهارة على شكل لعبة',
+        ar: 'اتعلّم مهارة كلعبة',
         en: 'Learn any skill as a game',
         fr: 'Apprends n’importe quelle compétence comme un jeu',
         es: 'Aprende cualquier habilidad como un juego',

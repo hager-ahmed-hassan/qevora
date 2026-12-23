@@ -1,4 +1,4 @@
-# SkillQuest
+# Qevora
 
 A learning app shaped like a game. You pick a skill, get a roadmap of stages, and each stage holds challenges that earn XP, levels and achievements. No dependencies, no build step: plain HTML, CSS and JavaScript that opens in any browser.
 
@@ -8,7 +8,7 @@ Arabic first (RTL), with English, French and Spanish shipped complete.
 
 ## What it is
 
-Most learning products sell you a list of courses. SkillQuest turns a skill into a route you move through: stages unlock one after another, every challenge has a kind (read, build, practice, quiz) and an XP value, and the app keeps score.
+Most learning products sell you a list of courses. Qevora turns a skill into a route you move through: stages unlock one after another, every challenge has a kind (read, build, practice, quiz) and an XP value, and the app keeps score.
 
 Six ready-made roadmaps ship with it: **C# and .NET**, **JavaScript**, **SQL and databases**, **Git and GitHub**, **English**, **Digital marketing**. You can also build your own roadmap, stage by stage, or import one from a JSON file.
 
